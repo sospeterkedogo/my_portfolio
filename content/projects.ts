@@ -33,6 +33,7 @@ export interface StaticProject {
   created_at?: string;
 }
 
+
 export const staticProjects: StaticProject[] = [
   {
     id: "espeezy",
@@ -42,9 +43,49 @@ export const staticProjects: StaticProject[] = [
     summary:
       "Full-stack platform with Liveblocks real-time collaboration, Supabase RLS-backed multi-tenancy, Stripe checkout/billing portal, Upstash Redis rate limiting, internal agent orchestration for task routing, and Playwright test coverage. Deployed on VPS with a hardened resilient deploy pipeline.",
     images: [],
+    live_url: "https://espeezy.com/",
     github_url: "https://github.com/sospeterkedogo/espeezysourcecode",
-    tags: ["Next.js", "TypeScript", "Supabase", "Stripe", "Liveblocks", "Redis", "Playwright", "Agent Orchestration"],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Stripe",
+      "Liveblocks",
+      "Redis",
+      "Playwright",
+      "Agent Orchestration",
+    ],
     created_at: "2026-05-01",
+  },
+  {
+    id: "philip-saunders-cv",
+    title: "Phil Saunders CV",
+    description:
+      "A professional CV and personal portfolio website showcasing Phil Saunders' professional profile, experience, and career background.",
+    images: [],
+    live_url: "https://philsaunderscvc.co.uk/",
+    tags: ["Next.js", "Portfolio", "CV", "Web Development"],
+    created_at: "2026-12-20",
+  },
+  {
+    id: "laura-kedogo",
+    title: "Laura Kedogo",
+    description:
+      "A personal website showcasing Laura Kedogo's online presence and professional profile.",
+    images: [],
+    live_url: "https://laurakedogo.co.uk/",
+    tags: ["Web Development", "Personal Website", "Portfolio"],
+    created_at: "2026-12-20",
+  },
+  {
+    id: "sam-espeezy",
+    title: "Sam Espeezy",
+    description:
+      "A dedicated Espeezy web experience hosted on its own subdomain.",
+    images: [],
+    live_url: "https://sam.espeezy.com/",
+    tags: ["Espeezy", "Web Development", "Next.js"],
+    created_at: "2026-12-20",
   },
   {
     id: "portfolio-site",
@@ -55,9 +96,17 @@ export const staticProjects: StaticProject[] = [
       "This very site — rebuilt from the ground up with a focus on accessibility, performance, and maintainability.",
     images: [],
     github_url: "https://github.com/sospeterkedogo/my_portfolio",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Accessibility"],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Accessibility",
+    ],
     created_at: "2024-01-01",
   },
+];
+
   // ── Add your next project here ──────────────────────────────────────────────
   // {
   //   id: "my-saas-app",
@@ -68,4 +117,4 @@ export const staticProjects: StaticProject[] = [
   //   tags: ["React", "Node.js", "PostgreSQL"],
   //   created_at: "2024-06-01",
   // },
-];
+
