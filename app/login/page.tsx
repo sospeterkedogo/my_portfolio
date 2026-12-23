@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { login } from './actions'
 import { ArrowRight, ShieldAlert, Terminal } from 'lucide-react'
 
@@ -103,6 +104,15 @@ export default function LoginPage() {
           </button>
 
         </form>
+
+        <div className="mt-4 text-right">
+          <Link
+            href="/forgot-password"
+            className="font-mono text-xs text-neutral-500 hover:text-black uppercase tracking-widest transition-colors"
+          >
+            Forgot passcode?
+          </Link>
+        </div>
 
         <div className="mt-12 pt-6 border-t border-neutral-300 text-center md:text-left">
            <a href="/" className="font-mono text-xs text-neutral-400 hover:text-black uppercase tracking-widest transition-colors">

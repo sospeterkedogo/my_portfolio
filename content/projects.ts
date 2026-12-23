@@ -23,6 +23,8 @@ export interface StaticProject {
   summary?: string;
   /** Public image URLs or paths relative to /public */
   images?: string[];
+  /** Alternate titles used by database-backed project records */
+  aliases?: string[];
   /** Live demo URL */
   live_url?: string;
   /** Source-code repository URL */
@@ -42,7 +44,8 @@ export const staticProjects: StaticProject[] = [
       "A student-focused workspace platform combining task coordination, real-time collaboration, social presence, creator tools, marketplace flows, and Stripe-powered payments — built as a single cohesive Next.js application.",
     summary:
       "Full-stack platform with Liveblocks real-time collaboration, Supabase RLS-backed multi-tenancy, Stripe checkout/billing portal, Upstash Redis rate limiting, internal agent orchestration for task routing, and Playwright test coverage. Deployed on VPS with a hardened resilient deploy pipeline.",
-    images: [],
+    images: ["/images/projects/espeezy.png"],
+    aliases: ["Espeezy learning apps for students and teams"],
     live_url: "https://espeezy.com/",
     github_url: "https://github.com/sospeterkedogo/espeezysourcecode",
     tags: [
@@ -62,7 +65,8 @@ export const staticProjects: StaticProject[] = [
     title: "Phil Saunders CV",
     description:
       "A professional CV and personal portfolio website showcasing Phil Saunders' professional profile, experience, and career background.",
-    images: [],
+    images: ["/images/projects/phil-saunders.png"],
+    aliases: ["Phil W Saunders — Creative Vocal Coach"],
     live_url: "https://philsaunderscvc.co.uk/",
     tags: ["Next.js", "Portfolio", "CV", "Web Development"],
     created_at: "2026-12-20",
@@ -72,10 +76,23 @@ export const staticProjects: StaticProject[] = [
     title: "Laura Kedogo",
     description:
       "A personal website showcasing Laura Kedogo's online presence and professional profile.",
-    images: [],
+    images: ["/images/projects/laura-kedogo.png"],
+    aliases: ["Laura Kedogo Model & Talent"],
     live_url: "https://laurakedogo.co.uk/",
     tags: ["Web Development", "Personal Website", "Portfolio"],
     created_at: "2026-12-20",
+  },
+  {
+    id: "sam-services",
+    title: "Sam's Services",
+    description:
+      "A website for a mechanical engineer and mobile vehicle specialist, offering diagnostics, repairs, MOT handling, transport, pre-purchase inspections, and vehicle test drives.",
+    images: ["/images/projects/sam-services.png"],
+    aliases: [
+      "Sam's Services — Mechanical Engineer & Mobile Vehicle Specialist",
+    ],
+    tags: ["Web Development", "Automotive", "Services"],
+    created_at: "2026-12-23",
   },
   {
     id: "sam-espeezy",

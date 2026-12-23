@@ -2,8 +2,35 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { Project } from "@/lib/types";
 import { Blog } from "@/lib/types";
-import { staticProjects } from "@/content/projects";
+import { staticProjects, type StaticProject } from "@/content/projects";
 import { staticPosts } from "@/content/posts";
+
+function findStaticProject(id: string, title?: string): StaticProject | undefined {
+  const normalizedTitle = title?.trim().toLowerCase();
+
+  return staticProjects.find(
+    (project) =>
+      project.id === id ||
+      (normalizedTitle !== undefined &&
+        [project.title, ...(project.aliases ?? [])].some(
+          (alias) => alias.trim().toLowerCase() === normalizedTitle
+        ))
+  );
+}
+
+function mapStaticProject(project: StaticProject): Project {
+  return {
+    id: project.id,
+    title: project.title,
+    description: project.description,
+    summary: project.summary,
+    images: project.images ?? [],
+    code_url: project.github_url,
+    demo_url: project.live_url,
+    tags: project.tags,
+    created_at: project.created_at,
+  };
+}
 
 // Fetch single project by ID
 export async function getBlogById(id: string): Promise<Blog | null> {
@@ -31,31 +58,36 @@ export async function getBlogById(id: string): Promise<Blog | null> {
 
 // Fetch single project by ID
 export async function getProjectById(id: string): Promise<Project | null> {
-  const supabase = await createClient();
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("projects")
+      .select(`
+        *,
+        project_images (
+          url
+        )
+      `)
+      .eq("id", id)
+      .maybeSingle();
 
-  const { data, error } = await supabase
-    .from("projects")
-    .select(`
-      *,
-      project_images (
-        url
-      )
-    `)
-    .eq("id", id)
-    .single();
+    if (error) {
+      console.error(`Error fetching project ${id}:`, error);
+    } else if (data) {
+      const images = data.project_images?.map((img: { url: string }) => img.url) ?? [];
+      const fallbackImages = findStaticProject(data.id, data.title)?.images ?? [];
 
-  if (error || !data) {
+      return {
+        ...data,
+        images: images.length > 0 ? images : fallbackImages,
+      };
+    }
+  } catch (error) {
     console.error(`Error fetching project ${id}:`, error);
-    return null;
   }
 
-  // Flatten images
-  return {
-    ...data,
-    images: data.project_images 
-      ? data.project_images.map((img: { url: string }) => img.url) 
-      : [],
-  };
+  const staticProject = findStaticProject(id);
+  return staticProject ? mapStaticProject(staticProject) : null;
 }
 
 
@@ -99,29 +131,23 @@ export async function getProjects(): Promise<Project[]> {
       .order("created_at", { ascending: false });
 
     if (!error && data && data.length > 0) {
-      // Flatten the awkward join structure into a clean string[]
-      return data.map((p: any) => ({
-        ...p,
-        images: p.project_images
-          ? p.project_images.map((img: { url: string }) => img.url)
-          : [],
-      }));
+      return data.map((p: any) => {
+        const images =
+          p.project_images?.map((img: { url: string }) => img.url) ?? [];
+        const fallbackImages = findStaticProject(p.id, p.title)?.images ?? [];
+
+        return {
+          ...p,
+          images: images.length > 0 ? images : fallbackImages,
+        };
+      });
     }
   } catch {
     // Supabase unavailable — fall back to static content
   }
 
   // Fallback: static projects from content/projects.ts
-  return staticProjects.map((p) => ({
-    id: p.id,
-    title: p.title,
-    description: p.description,
-    summary: p.summary,
-    images: p.images ?? [],
-    code_url: p.github_url,
-    demo_url: p.live_url,
-    created_at: p.created_at,
-  }));
+  return staticProjects.map(mapStaticProject);
 }
 
 export async function fetchAdminDashboardData() {
